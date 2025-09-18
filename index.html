@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tick-Talk Login</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="login-card">
+    <h1>Tick-Talk</h1>
+
+    <div class="tabs">
+      <button id="student-tab" class="tab-button active" onclick="showForm('student')">Student Login</button>
+      <button id="counselor-tab" class="tab-button" onclick="showForm('counselor')">Counselor Login</button>
+    </div>
+
+    <form id="student-form" class="login-form">
+      <h2>Student Login</h2>
+      <label>Username</label>
+      <input type="text" id="student-username" placeholder="Enter your username" required />
+      <label>Password</label>
+      <input type="password" id="student-password" placeholder="Enter your password" required />
+      <button type="button" onclick="studentLogin()">Login</button>
+      <p id="student-msg" class="message"></p>
+    </form>
+
+    <form id="counselor-form" class="login-form hidden">
+      <h2>Counselor Login</h2>
+      <label>Username</label>
+      <input type="text" id="counselor-username" placeholder="Enter your username" required />
+      <label>Password</label>
+      <input type="password" id="counselor-password" placeholder="Enter your password" required />
+      <button type="button" onclick="counselorLogin()">Login</button>
+      <p id="counselor-msg" class="message"></p>
+    </form>
+  </div>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
