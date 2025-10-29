@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book a Session - Dr. Sarah Mitchell, Child Therapist</title>
+    <meta name="description" content="Schedule an appointment with Dr. Sarah Mitchell, a licensed child and adolescent therapist with 12+ years of experience." />
+    <meta name="author" content="Dr. Sarah Mitchell" />
+
+    <meta property="og:title" content="Book a Session - Dr. Sarah Mitchell, Child Therapist" />
+    <meta property="og:description" content="Schedule an appointment with Dr. Sarah Mitchell, a licensed child and adolescent therapist with 12+ years of experience." />
+    <meta property="og:type" content="website" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background-color: #F1EDEB;
+        margin: 0;
+        display: flex;
+        min-height: 100vh;
+        color: #2E2E2E;
+      }
+
+      /* Left Section - Counsellor Profile */
+      .left {
+        flex: 1;
+        background-color: #83C5BE;
+        color: #2E2E2E;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 3rem 2rem;
+        position: relative;
+      }
+
+      .profile-container {
+        text-align: center;
+        max-width: 400px;
+      }
+
+      .profile-image {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 2rem;
+        border: 6px solid #F1EDEB;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      }
+
+      .profile-name {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: #006D77;
+      }
+
+      .profile-title {
+        font-size: 1.1rem;
+        color: #2E2E2E;
+        margin-bottom: 2rem;
+        font-weight: 500;
+      }
+
+      .profile-info {
+        text-align: left;
+        background-color: rgba(241, 237, 235, 0.6);
+        padding: 1.5rem;
+        border-radius: 12px;
+        margin-top: 1rem;
+      }
+
+      .info-item {
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      .info-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .info-label {
+        font-weight: 600;
+        color: #006D77;
+        display: block;
+        margin-bottom: 0.25rem;
+      }
+
+      .info-value {
+        color: #2E2E2E;
+      }
+
+      /* Right Section - Calendar */
+      .right {
+        flex: 1.5;
+        background-color: #F1EDEB;
+        padding: 3rem 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .calendar-container {
+        width: 100%;
+        max-width: 800px;
+      }
+
+      .calendar-header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .calendar-header h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #006D77;
+        margin-bottom: 0.5rem;
+      }
+
+      .calendar-header p {
+        color: #2E2E2E;
+        font-size: 1rem;
+      }
+
+      .calendar-wrapper {
+        background-color: #fff;
+        padding: 2rem;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .calendar-header-days {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .day-header {
+        text-align: center;
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: #006D77;
+        padding: 0.5rem;
+      }
+
+      .calendar {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 10px;
+      }
+
+      .day {
+        aspect-ratio: 1;
+        padding: 1rem;
+        text-align: center;
+        background-color: #83C5BE;
+        border-radius: 12px;
+        color: #2E2E2E;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        border: 2px solid transparent;
+      }
+
+      .day:hover {
+        background-color: #006D77;
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 109, 119, 0.3);
+      }
+
+      .day:active {
+        transform: translateY(0);
+      }
+
+      /* Popup Styling */
+      .popup-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        backdrop-filter: blur(4px);
+      }
+
+      .popup-overlay.active {
+        display: flex;
+      }
+
+      .popup {
+        background-color: #fff;
+        padding: 2.5rem;
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        position: relative;
+        min-width: 320px;
+        max-width: 90%;
+      }
+
+      .popup h4 {
+        margin-bottom: 1.5rem;
+        color: #006D77;
+        font-size: 1.5rem;
+        font-weight: 700;
+      }
+
+      .popup .selected-date {
+        color: #2E2E2E;
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+      }
+
+      .time-slots-container {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 1rem;
+      }
+
+      .time-slot {
+        background-color: #83C5BE;
+        color: #2E2E2E;
+        padding: 14px 24px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        font-size: 1rem;
+      }
+
+      .time-slot:hover {
+        background-color: #006D77;
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 109, 119, 0.3);
+      }
+
+      .time-slot:active {
+        transform: translateY(0);
+      }
+
+      .close-btn {
+        background: none;
+        border: none;
+        color: #666;
+        font-size: 2rem;
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        cursor: pointer;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: all 0.2s ease;
+        line-height: 1;
+      }
+
+      .close-btn:hover {
+        background-color: #F1EDEB;
+        color: #006D77;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 900px) {
+        body {
+          flex-direction: column;
+          min-height: auto;
+        }
+
+        .left,
+        .right {
+          width: 100%;
+          padding: 2rem 1.5rem;
+        }
+
+        .calendar-wrapper {
+          padding: 1.5rem;
+        }
+
+        .profile-image {
+          width: 160px;
+          height: 160px;
+        }
+
+        .profile-name {
+          font-size: 1.75rem;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .calendar {
+          gap: 6px;
+        }
+
+        .day {
+          padding: 0.75rem;
+          font-size: 0.9rem;
+        }
+
+        .day-header {
+          font-size: 0.75rem;
+          padding: 0.4rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- LEFT SIDE - Counsellor Profile -->
+    <div class="left">
+      <div class="profile-container">
+        <img 
+          src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=400&fit=crop" 
+          alt="Dr. Sarah Mitchell, Child Therapist" 
+          class="profile-image"
+        />
+        <h1 class="profile-name">Dr. Sarah Mitchell</h1>
+        <p class="profile-title">Licensed Child & Adolescent Therapist</p>
+        
+        <div class="profile-info">
+          <div class="info-item">
+            <span class="info-label">Field of Expertise</span>
+            <span class="info-value">Child Therapy, Adolescent Counseling, Family Therapy</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Years of Experience</span>
+            <span class="info-value">12+ years</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Education</span>
+            <span class="info-value">Ph.D. in Child Psychology, Licensed Clinical Therapist</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Specializations</span>
+            <span class="info-value">Anxiety Disorders, Behavioral Issues, Developmental Disorders, Trauma</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE - Booking Calendar -->
+    <div class="right">
+      <div class="calendar-container">
+        <div class="calendar-header">
+          <h2>Book Your Session</h2>
+          <p>Select a date to view available time slots</p>
+        </div>
+
+        <div class="calendar-wrapper">
+          <div class="calendar-header-days">
+            <div class="day-header">Sun</div>
+            <div class="day-header">Mon</div>
+            <div class="day-header">Tue</div>
+            <div class="day-header">Wed</div>
+            <div class="day-header">Thu</div>
+            <div class="day-header">Fri</div>
+            <div class="day-header">Sat</div>
+          </div>
+          <div class="calendar" id="calendar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POPUP - Time Slots -->
+    <div class="popup-overlay" id="popupOverlay">
+      <div class="popup">
+        <button class="close-btn" id="closePopup" aria-label="Close">&times;</button>
+        <h4>Available Time Slots</h4>
+        <p class="selected-date" id="selectedDate"></p>
+        <div class="time-slots-container">
+          <div class="time-slot" data-time="3:00 PM - 4:00 PM">3:00 PM - 4:00 PM</div>
+          <div class="time-slot" data-time="4:30 PM - 5:30 PM">4:30 PM - 5:30 PM</div>
+          <div class="time-slot" data-time="6:00 PM - 7:00 PM">6:00 PM - 7:00 PM</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Calendar setup
+      const calendar = document.getElementById('calendar');
+      const popupOverlay = document.getElementById('popupOverlay');
+      const closePopup = document.getElementById('closePopup');
+      const selectedDateElement = document.getElementById('selectedDate');
+      let selectedDate = null;
+
+      // Generate calendar days (current month example: 30 days)
+      // In a real app, you'd generate based on current month/year
+      function generateCalendar() {
+        calendar.innerHTML = '';
+        
+        // Add empty cells for days before the 1st (if needed)
+        // For simplicity, starting from day 1
+        const totalDays = 30;
+        
+        // Generate 30 days
+        for (let i = 1; i <= totalDays; i++) {
+          const day = document.createElement('div');
+          day.classList.add('day');
+          day.textContent = i;
+          day.dataset.date = i;
+          
+          day.addEventListener('click', () => {
+            selectedDate = i;
+            openPopup(i);
+          });
+          
+          calendar.appendChild(day);
+        }
+      }
+
+      // Open popup with selected date
+      function openPopup(day) {
+        const dateStr = `Selected Date: ${getCurrentMonthName()} ${day}, ${new Date().getFullYear()}`;
+        selectedDateElement.textContent = dateStr;
+        popupOverlay.classList.add('active');
+      }
+
+      // Get current month name
+      function getCurrentMonthName() {
+        const months = ['January', 'February', 'March', 'April', 'May', 'June', 
+                       'July', 'August', 'September', 'October', 'November', 'December'];
+        return months[new Date().getMonth()];
+      }
+
+      // Close popup
+      function closePopupHandler() {
+        popupOverlay.classList.remove('active');
+      }
+
+      closePopup.addEventListener('click', closePopupHandler);
+
+      // Close when clicking outside popup
+      popupOverlay.addEventListener('click', (e) => {
+        if (e.target === popupOverlay) {
+          closePopupHandler();
+        }
+      });
+
+      // Close on Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && popupOverlay.classList.contains('active')) {
+          closePopupHandler();
+        }
+      });
+
+      // Handle time slot booking
+      document.querySelectorAll('.time-slot').forEach(slot => {
+        slot.addEventListener('click', () => {
+          const timeSlot = slot.dataset.time;
+          const dateStr = selectedDate 
+            ? `${getCurrentMonthName()} ${selectedDate}, ${new Date().getFullYear()}` 
+            : 'selected date';
+          
+          alert(`✅ Slot booked successfully!\n\nDate: ${dateStr}\nTime: ${timeSlot}\n\nThank you for booking your session with Dr. Sarah Mitchell.`);
+          
+          closePopupHandler();
+        });
+      });
+
+      // Initialize calendar on page load
+      generateCalendar();
+    </script>
+  </body>
+</html>

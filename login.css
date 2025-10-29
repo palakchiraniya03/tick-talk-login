@@ -1,0 +1,114 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background-color: #F1EDEB; /* Sand brown background */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+/* Card Container */
+.login-card {
+  background: #fff;
+  padding: 35px 40px;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  width: 360px;
+  text-align: center;
+  border-top: 6px solid #83C5BE; /* Teal accent */
+}
+
+.login-card h1 {
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  margin-bottom: 20px;
+}
+
+.tab-button {
+  flex: 1;
+  padding: 10px;
+  cursor: pointer;
+  border: none;
+  background: #F1EDEB;
+  font-weight: bold;
+  border-radius: 6px 6px 0 0;
+  color: #2c3e50;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.tab-button.active {
+  background: #83C5BE; /* Teal active tab */
+  color: #fff;
+}
+
+/* Forms */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.login-form.hidden {
+  display: none;
+}
+
+.login-form h2 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+.login-form label {
+  font-weight: 600;
+}
+
+.login-form input {
+  padding: 10px;
+  border: 1.5px solid #ddd;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.login-form input:focus {
+  border-color: #83C5BE; /* Teal border on focus */
+}
+
+/* Buttons */
+.login-form button {
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  background: #83C5BE; /* Teal button */
+  color: #fff;
+  font-size: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.login-form button:hover {
+  background: #6bb1a7; /* Slightly darker teal hover */
+}
+
+/* Message Text */
+.message {
+  text-align: center;
+  font-size: 0.9rem;
+  margin-top: 5px;
+  font-weight: 600;
+  color: red;
+}
